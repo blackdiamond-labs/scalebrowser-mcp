@@ -13,11 +13,13 @@ The Scalebrowser app has to be running and signed in on the same Windows machine
 
 ## The loop
 
-1. `lease_profile` reserves a free profile, starts its browser and returns a **handle**. Every other page tool takes that handle. The window stays hidden unless you pass `headless: false`, so pass it when the user wants to watch or take over.
-2. `start_run` says in one sentence what this stretch of work is for, so the user can follow it.
-3. `open_page` goes to a public http or https address and returns the full page map.
-4. Act: `click`, `type_text`, `fill_form`, `press_key`, `scroll`, `wait_for`.
-5. `release_profile` gives the profile back when you are done. Always release, also after a failure.
+1. `lease_profile` opens a browser and returns a **handle**. Every other page tool takes that handle.
+   - Without a profile you get an incognito browser: fresh, without logins, deleted on release. For a task that needs an account, pass the `profile_id` that holds it. `credential_list` with `platform` alone names every profile with a login for that site.
+   - Say in `goal`, in one sentence, what you are about to do, so the user can follow it.
+   - The window stays hidden unless you pass `headless: false`, so pass it when the user wants to watch or take over.
+2. `open_page` goes to a public http or https address and returns the full page map.
+3. Act: `click`, `type_text`, `fill_form`, `press_key`, `scroll`, `wait_for`.
+4. `release_profile` ends the lease when you are done. Always release, also after a failure.
 
 A lease expires on its own after 15 minutes by default. For longer work, call `lease_renew` before it runs out.
 
@@ -36,6 +38,10 @@ For longer text, `read_text` returns the page's prose verbatim and `read_value` 
 **There is no confirmation step and no undo.** The server does not know that "Delete account" or "Buy now" cannot be taken back. Read the map before any action that changes something for real, and when in doubt, ask the user first.
 
 Every failed call says whether it happened: `phase`, `effect` and `retryable`. When `retryable` is false, and above all after `effect_unknown` or `partial_effect`, take a `snapshot` and look before you act again. The action may already have landed, and repeating it can post twice.
+
+## Tools that are switched off
+
+The app always serves the tools named on this page. The others come in groups that the user switches on in the app under **Settings, Agents, Agent tools**: Video, Tasks, Profile management, Captcha helpers, Extras, Developer tools and Workflows. A call to a tool whose group is off answers `tool_group_off`. When a task needs one, tell the user which group to switch on.
 
 ## The profile's own rules
 

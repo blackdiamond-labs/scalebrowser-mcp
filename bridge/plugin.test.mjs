@@ -46,14 +46,14 @@ test('the skill names itself and says when it applies', () => {
   assert.match(front[1], /^description: .{40,}$/m);
 });
 
-// Error codes from the public tool reference share the spelling of a tool name.
-const ERROR_CODES = new Set(['stale_ref', 'effect_unknown', 'partial_effect']);
+// Error codes and arguments from the public tool reference share the spelling of a tool name.
+const NOT_TOOLS = new Set(['stale_ref', 'effect_unknown', 'partial_effect', 'tool_group_off', 'profile_id']);
 
 test('every tool the skill names is one the server serves', () => {
   const served = new Set(read('bridge/tools.json').map((tool) => tool.name));
   const named = [...text('skills/scalebrowser/SKILL.md').matchAll(/`([a-z]+(?:[._][a-z]+)+)`/g)]
     .map((m) => m[1])
-    .filter((name) => !ERROR_CODES.has(name));
+    .filter((name) => !NOT_TOOLS.has(name));
   assert.ok(named.length > 5, 'the skill names the tools it relies on');
   for (const name of named) assert.ok(served.has(name), `${name} is not in bridge/tools.json`);
 });

@@ -4,7 +4,7 @@ Every file in this folder is a configuration block from the [Scalebrowser docume
 
 ## Your address and token
 
-The app starts its daemon for you. The token is the contents of `%LOCALAPPDATA%\Scalebrowser\token`, and the address it is listening on is the `native_addr` field of `%LOCALAPPDATA%\Scalebrowser\runtime.json`. That is usually `127.0.0.1:8787`, but the app moves up a port when something else already holds it. The app also shows both under **Settings, General, Connect an agent**, ready to copy.
+The app starts its daemon for you. The token is the contents of `%LOCALAPPDATA%\Scalebrowser\token`, and the address it is listening on is the `native_addr` field of `%LOCALAPPDATA%\Scalebrowser\runtime.json`. That is usually `127.0.0.1:8787`, but the app moves up a port when something else already holds it. The app also shows both under **Settings, Agents, Connect an agent**, ready to copy.
 
 **The token is a full-power credential.** It reaches every profile, every stored session and the whole management API. Keep it out of a repository, and prefer your client's environment-variable syntax over a literal in a file that gets committed.
 
@@ -31,13 +31,13 @@ The app starts its daemon for you. The token is the contents of `%LOCALAPPDATA%\
 
 ## Chat services in someone else's cloud
 
-A client running in a browser tab cannot reach your loopback address. Those services connect through remote access: create a connection in the portal, switch remote access on in the app under **Settings, General, Remote access**, and paste the connection's address into the service. The browser stays on your machine. [Remote access](https://scalebrowser.net/docs/agents/remote) has the steps.
+A client running in a browser tab cannot reach your loopback address. Those services connect through remote access: create a connection in the portal, switch remote access on in the app under **Settings, Agents, Remote access**, and paste the connection's address into the service. The browser stays on your machine. [Remote access](https://scalebrowser.net/docs/agents/remote) has the steps.
 
 | Service | Works |
 | --- | --- |
 | Claude on the web, desktop, mobile | yes |
 | Grok | yes |
-| ChatGPT | Business, Enterprise and Edu only |
+| ChatGPT | yes, on every plan, with app 0.25.0 or newer |
 | Gemini Enterprise, Gemini CLI | yes |
 | Gemini consumer app | no |
 | Mistral, now "Vibe" | no |

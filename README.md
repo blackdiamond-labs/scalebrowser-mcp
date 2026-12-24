@@ -20,9 +20,9 @@ This repository connects those profiles to your agent over MCP: copy-paste confi
 
 ## Try it in five minutes
 
-1. Sign in at [scalebrowser.net](https://scalebrowser.net/sign-in), open **Download**, and run the installer. It installs for the current user and asks for no administrator rights. SmartScreen warns on first run: choose **More info**, then **Run anyway**.
-2. Start the app and press **Sign in**. The app then downloads and verifies the browser engine, which has to finish before any profile can start.
-3. Copy your API token from **Settings, General, Connect an agent**.
+1. Download the installer from [scalebrowser.net/download](https://scalebrowser.net/download) and run it. It installs for the current user and asks for no administrator rights. SmartScreen warns on first run: choose **More info**, then **Run anyway**.
+2. Start the app, press **Sign in** and sign in on the page that opens in your browser. The app then downloads and verifies the browser engine, which has to finish before any profile can start.
+3. Copy your API token from **Settings, Agents, Connect an agent**.
 4. Connect your agent. For Claude Code it is one command:
 
    ```bash
@@ -34,7 +34,7 @@ This repository connects those profiles to your agent over MCP: copy-paste confi
 
    > Open news.ycombinator.com in a Scalebrowser profile, read the front page, and tell me the three stories with the most comments.
 
-The agent takes a lease, which reserves a profile and starts its browser, opens the page, reads a text map of it and answers. Then ask it to release the profile.
+The agent takes a lease, which opens a browser for it, opens the page, reads a text map of it and answers. Unless you name a profile, that browser is an incognito one: fresh, without logins, and gone when the agent releases it. For a task that needs an account, tell the agent which profile holds it.
 
 ## Connect your client
 
@@ -53,12 +53,15 @@ Each file below is the configuration from the [official documentation](https://s
 
 ## What your agent gets
 
-The agent works from a text map of the page and addresses elements by reference. It looks at the page once, then only at what moved. Over 75 steps on the same page, that spends 11x less on model tokens than Playwright MCP.
+The agent works from a text map of the page and addresses elements by reference. It looks at the page once, then only at what moved. Over 75 steps on Hacker News, that costs $18.77 in model tokens at list price, against $182.19 with Playwright MCP ([how we measured](https://scalebrowser.net/blog/playwright-mcp-tokens)).
 
 - **Signing in:** `credential_fill` signs in with a login stored in the profile, and `credential_new` signs up with a password Scalebrowser draws and stores. The agent never sees the value.
 - **Confirmation codes:** `read_inbox` reads the codes sent to the address bound to the profile, and `inbox_open_link` opens a link from a message.
-- **Challenges:** `press_and_hold`, `click` and four measuring tools work through verification challenges with the same human input. The [measured status per challenge type](https://scalebrowser.net/docs/agents/verification) says what passes and what does not.
-- **Proof of the work:** `record` and `video` turn a run into a film, and every tool call becomes a step in the run's trail.
+- **Challenges:** `press_and_hold` and `click` work through verification challenges with the same human input, and the **Captcha helpers** group adds four measuring tools. The [measured status per challenge type](https://scalebrowser.net/docs/agents/verification) says what passes and what does not.
+- **Workflows:** with the **Workflows** group on, the agent builds, runs and reads [workflows](https://scalebrowser.net/docs/workflows) that later run without it.
+- **Proof of the work:** every tool call becomes a step in the run's trail, and with the **Video** group on, `record` and `video` turn a run into a film.
+
+**Most tools start switched off**, because every tool in the list costs tokens on every request. Leasing, operating and reading the page, logins and the inbox are always on. The other groups are one switch each in the app, under **Settings, Agents, Agent tools**.
 
 The full list is in the [tool reference](https://scalebrowser.net/docs/agents/tools). What an agent may do is decided by the app, not by the client.
 

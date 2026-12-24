@@ -14,7 +14,7 @@ The app starts its daemon for you. The token is the contents of `%LOCALAPPDATA%\
 | --- | --- | --- |
 | [claude-code.mcp.json](claude-code.mcp.json) | Claude Code | `.mcp.json` in a project, or `~/.claude.json` |
 | [claude-desktop.json](claude-desktop.json) | Claude desktop app | `claude_desktop_config.json` |
-| [cursor.mcp.json](cursor.mcp.json) | Cursor | `.cursor/mcp.json` in a project, or `~/.cursor/mcp.json` |
+| [cursor.mcp.json](cursor.mcp.json) | Cursor, now Grok Build | `.cursor/mcp.json` in a project, or `~/.cursor/mcp.json` |
 | [codex.config.toml](codex.config.toml) | Codex | `~/.codex/config.toml`, or `.codex/config.toml` in a project |
 | [github-copilot.mcp.json](github-copilot.mcp.json) | GitHub Copilot in VS Code | `.vscode/mcp.json` in a workspace |
 | [antigravity.mcp_config.json](antigravity.mcp_config.json) | Antigravity | `~/.gemini/config/mcp_config.json`, or `.agents/mcp_config.json` in a workspace |
@@ -24,6 +24,7 @@ The app starts its daemon for you. The token is the contents of `%LOCALAPPDATA%\
 
 - **Claude Code needs `"type": "http"`.** It reads an entry that has a `url` but no `type` as a stdio server and skips it.
 - **The stdio entries need `--data-dir`.** Without it the process looks in `%ProgramData%\Scalebrowser`, which is not where the desktop app keeps anything. Since 0.9 it stops and names the directory it expected; older builds attach to the wrong daemon silently.
+- **Grok Build still reads the `.cursor` folder.** Cursor became Grok Build in November 2026. The folder, the file name and the format stayed the same, and the `grok` command in the terminal reads the same file.
 - **GitHub Copilot's top-level key is `servers`**, not the `mcpServers` most other clients use.
 - **Antigravity wants `serverUrl`**, not `url`. An entry that says `url` never loads.
 - **Codex needs room for slow tools.** `wait_for` waits for a page to settle and `press_and_hold` holds for about ten seconds, so keep `tool_timeout_sec` at 120 or more.

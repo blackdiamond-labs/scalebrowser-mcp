@@ -44,7 +44,7 @@ Each file below is the configuration from the [official documentation](https://s
 | --- | --- |
 | Claude Code | [claude-code.mcp.json](clients/claude-code.mcp.json), the command above, or the [plugin](#as-a-claude-code-plugin) |
 | Claude desktop app | [claude-desktop.json](clients/claude-desktop.json) |
-| Cursor | [cursor.mcp.json](clients/cursor.mcp.json) |
+| Cursor, now Grok Build | [cursor.mcp.json](clients/cursor.mcp.json) |
 | Codex | [codex.config.toml](clients/codex.config.toml) |
 | GitHub Copilot in VS Code | [github-copilot.mcp.json](clients/github-copilot.mcp.json) |
 | Antigravity | [antigravity.mcp_config.json](clients/antigravity.mcp_config.json) |
@@ -82,6 +82,12 @@ node bridge/scalebrowser-mcp.mjs
 ```
 
 It needs Node 22 or newer. `--data-dir` points it at another data directory, and `SCALEBROWSER_TOKEN` overrides the token file.
+
+### In VS Code, with one click
+
+[<img src="https://img.shields.io/badge/VS_Code-VS_Code?style=flat-square&label=Install%20Server&color=0098FF" alt="Install in VS Code">](https://insiders.vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522scalebrowser%2522%252C%2522command%2522%253A%2522npx%2522%252C%2522args%2522%253A%255B%2522-y%2522%252C%2522%2540scalebrowser%252Fmcp%2522%255D%257D)
+
+The button opens VS Code on the page of this server. Press **Install** there. VS Code then starts the bridge through `npx`, so it needs Node 22 or newer on the Windows machine the app runs on, and no token in any file.
 
 ### As a Claude desktop extension
 

@@ -83,11 +83,12 @@ node bridge/scalebrowser-mcp.mjs
 
 It needs Node 22 or newer. `--data-dir` points it at another data directory, and `SCALEBROWSER_TOKEN` overrides the token file.
 
-### In VS Code, with one click
+### In VS Code or Grok Build, with one click
 
 [<img src="https://img.shields.io/badge/VS_Code-VS_Code?style=flat-square&label=Install%20Server&color=0098FF" alt="Install in VS Code">](https://insiders.vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522scalebrowser%2522%252C%2522command%2522%253A%2522npx%2522%252C%2522args%2522%253A%255B%2522-y%2522%252C%2522%2540scalebrowser%252Fmcp%2522%255D%257D)
+[<img src="https://cursor.com/deeplink/mcp-install-dark.svg" alt="Add to Cursor, now Grok Build" height="20">](https://cursor.com/en/install-mcp?name=scalebrowser&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsIkBzY2FsZWJyb3dzZXIvbWNwIl19)
 
-The button opens VS Code on the page of this server. Press **Install** there. VS Code then starts the bridge through `npx`, so it needs Node 22 or newer on the Windows machine the app runs on, and no token in any file.
+Each button opens the program on a page that shows this server. Press **Install** there. It then starts the bridge through `npx`, so it needs Node 22 or newer on the Windows machine the app runs on, and no token in any file. The second button still carries the old name: Cursor is Grok Build now, and you have to be signed in there before you press it.
 
 ### As a Claude desktop extension
 

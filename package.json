@@ -1,6 +1,6 @@
 {
   "name": "@scalebrowser/mcp",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "mcpName": "net.scalebrowser/mcp",
   "description": "Stdio MCP server for Scalebrowser, browser automation for the agentic era: it connects your agent to the browser profiles the Scalebrowser app runs on your own Windows machine.",
   "license": "MIT",

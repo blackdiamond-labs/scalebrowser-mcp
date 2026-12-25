@@ -2,7 +2,7 @@
   "manifest_version": "0.3",
   "name": "scalebrowser",
   "display_name": "Scalebrowser",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Browser automation for the agentic era: real browser profiles your agent drives, run by the Scalebrowser app on your own Windows machine.",
   "long_description": "Scalebrowser is browser automation, built for the agentic era: real browser profiles your AI agents can drive, workflows they build and run on their own, and logins they use without ever seeing a password. The browsers run in the Scalebrowser desktop app on your Windows machine, not in a vendor's cloud. This extension connects Claude to that app: it relays every message to the app's own MCP endpoint and finds the app and its API token by itself. It needs the Scalebrowser app, installed and signed in, on the same Windows machine, and a Scalebrowser account; the Free plan needs no card. Without the app it lists the tools and says how to install it.",
   "author": {
@@ -31,11 +31,11 @@
   "tools": [
     {
       "name": "lease_profile",
-      "description": "Reserve a free profile, start its browser, bind a tab, and return the handle."
+      "description": "Open a browser and return the handle: incognito, or the profile you name. A `goal` names the run the operator sees, a `window` like `1280x800` sets its size."
     },
     {
       "name": "lease_fleet",
-      "description": "The same for several profiles at once, one handle each."
+      "description": "Several of your saved profiles at once, one handle each."
     },
     {
       "name": "lease_renew",
@@ -43,7 +43,7 @@
     },
     {
       "name": "start_run",
-      "description": "Say in one sentence what this stretch of work is for, so the operator sees it."
+      "description": "Name a new task within the same lease, so the operator sees it. In the `extras` group."
     },
     {
       "name": "release_profile",
@@ -179,7 +179,7 @@
     },
     {
       "name": "artifact_list",
-      "description": "What this profile has produced (screenshots, downloads, PDFs, recordings) and the files you dropped on it in the app."
+      "description": "The files of this lease (screenshots, downloads, PDFs, saved text) and the files you dropped on the profile in the app."
     },
     {
       "name": "run_list",
@@ -196,6 +196,10 @@
     {
       "name": "selector_for",
       "description": "A CSS selector and an XPath for one element, built from its tag, id, test-hook or position. For an element in a shadow root or an iframe it answers with a chain that `query_selector` follows."
+    },
+    {
+      "name": "net_capture",
+      "description": "The requests the page makes, by shape: method, origin and path, status, kind, size and the names of the headers. No header value, query string or body, unless the operator has switched the Secret Layer off: then `seq` reads one request in full, cookie values excepted, and `save` keeps a long body as a file. Recording starts with the first call, covers the whole browser rather than one tab (`page`, `path`, `kind`, `method` and `errors_only` narrow it; `summary` answers with groups instead of rows, `order` newest lists the latest first, and a row is compact unless `full` is set), and runs until `stop` or until the lease ends. A reply holds as many requests as fit; while `has_more` is true, call again with `since` set to `next_since`."
     },
     {
       "name": "read_console",
@@ -300,6 +304,46 @@
     {
       "name": "group_delete",
       "description": "Delete a group. Its profiles stay."
+    },
+    {
+      "name": "workflow_list",
+      "description": "Workflows with their draft revision, published version, triggers and latest run."
+    },
+    {
+      "name": "workflow_get",
+      "description": "A draft or a saved version: a line per block, every setting as text, the findings."
+    },
+    {
+      "name": "workflow_edit",
+      "description": "Apply a batch of edits to a draft, all or nothing, or set a trigger. Without an `id`, a `name` creates one."
+    },
+    {
+      "name": "workflow_versions",
+      "description": "List, compare, save and publish versions; restore one; undo a batch; delete the workflow."
+    },
+    {
+      "name": "node_types",
+      "description": "Find blocks by words or group, and one block's settings in full."
+    },
+    {
+      "name": "workflow_run",
+      "description": "Start, stop or decide a run; pause or resume a workflow."
+    },
+    {
+      "name": "workflow_run_get",
+      "description": "A run's state, each step's input and output, or one block's steps."
+    },
+    {
+      "name": "data_get",
+      "description": "Variables (secrets withheld), tables and their rows, wake readiness, Google connections."
+    },
+    {
+      "name": "data_edit",
+      "description": "Set or clear variables, edit tables, import a file, start a Google connection."
+    },
+    {
+      "name": "approval_respond",
+      "description": "List and answer approvals. Offered only while a published workflow lets its own AI answer."
     },
     {
       "name": "credential_fill",
